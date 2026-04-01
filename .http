@@ -1,0 +1,12 @@
+@baseUrl = http://localhost:3000
+@apiKey = 43eae9cd-c1b1-4c86-8c79-7c0be2833d2a
+
+### notification-evo - send text
+POST {{baseUrl}}/v1/notifications/evo/send-text
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "phone": "5551998516699",
+  "message": "Teste enviado pelo notification-evo"
+}
