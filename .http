@@ -1,4 +1,4 @@
-@baseUrl = http://localhost:3000
+@baseUrl = http://localhost:3333
 @apiKey = 43eae9cd-c1b1-4c86-8c79-7c0be2833d2a
 
 ### notification-evo - send text
@@ -9,4 +9,43 @@ Content-Type: application/json
 {
   "phone": "5551998516699",
   "message": "Teste enviado pelo notification-evo"
+}
+
+### notification-evo - send button
+POST {{baseUrl}}/v1/notifications/evo/send-button
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "phone": "5551998516699",
+  "title": "Confirmação de presença",
+  "description": "Você confirma sua presença no agendamento?",
+  "footer": "Responda pelos botões abaixo",
+  "buttons": [
+    {
+      "title": "confirmar_presenca",
+      "displayText": "Confirmar presença",
+      "id": "btn_confirmar_presenca"
+    },
+    {
+      "title": "nao_confirmar",
+      "displayText": "Não poderei ir",
+      "id": "btn_nao_confirmar"
+    }
+  ]
+}
+
+### notification-evo - send poll
+POST {{baseUrl}}/v1/notifications/evo/send-poll
+x-api-key: {{apiKey}}
+Content-Type: application/json
+
+{
+  "phone": "5551998516699",
+  "name": "Você confirma presença no agendamento?",
+  "selectableCount": 1,
+  "values": [
+    "Sim, confirmo",
+    "Não poderei ir"
+  ]
 }
